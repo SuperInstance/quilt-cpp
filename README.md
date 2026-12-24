@@ -2,6 +2,8 @@
 
 > **Quilt in the language that wanted to be C, but with templates.** C++ is the language that took C and added *type theory*. Templates, variants, concepts, traits. When you express the Quilt cell model in C++, the cell kind lattice — the hierarchy of value cells, formula cells, listener cells, API cells — becomes a *compile-time* structure. The compiler sees it. The runtime is fast.
 
+> **Status:** this repo is a design essay. There is no C++ code here yet, only the sketches below, and they have not been compiled or run.
+
 <p align="center">
   <img src="assets/splash.png" alt="quilt-cpp: templates reveal the cell kind lattice" width="800">
 </p>
@@ -15,7 +17,6 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![version](https://img.shields.io/badge/version-0.1.0-orange.svg)](./CMakeLists.txt)
 [![cpp](https://img.shields.io/badge/language-C%2B%2B--20-blue.svg)](https://en.cppreference.com)
 [![templates](https://img.shields.io/badge/templates--compile--time-red.svg)](#)
 [![variant](https://img.shields.io/badge/std--variant--type--safe-orange.svg)](#)
@@ -30,7 +31,7 @@ The cell kind lattice in Quilt is a hierarchy: `Cell` is the root. `ValueCell<T>
 
 When you put a `double` into a `ValueCell<int>`, the compiler rejects it. When you forget the dependencies of a `FormulaCell`, the compiler tells you. When you try to compute a `ListenerCell`, the compiler tells you that's nonsense. The cell kind lattice is no longer a runtime check; it's a compile-time guarantee.
 
-This repo is the polyformalism port of Quilt to C++. The same model, expressed in the language that wanted C's performance with type theory's safety. The polyformalism insight: **templates reveal the cell kind lattice as a compile-time structure. The compiler sees it. The runtime is fast.**
+This repo is the design for a polyformalism port of Quilt to C++. The same model, expressed in the language that wanted C's performance with type theory's safety. The polyformalism insight: **templates reveal the cell kind lattice as a compile-time structure. The compiler sees it. The runtime is fast.**
 
 ## ✦ The philosophy
 
@@ -221,7 +222,7 @@ C++20 has coroutines, but they don't compose with the reactive engine the way as
 
 ## ✦ Deeper understanding
 
-After implementing Quilt in C++, the following insights emerge:
+From thinking Quilt through in C++, the following insights emerge:
 
 1. **Templates reveal the cell kind lattice as a compile-time structure.** The hierarchy of cell kinds is a class hierarchy. The dependencies of a formula are a type parameter. The compiler sees it. The polyformalism insight: *the cell model is what the type system looks like when it's also a runtime*.
 
@@ -273,6 +274,8 @@ If you've ever wanted Pydantic's type safety with C's performance. If you've eve
 This is for you.
 
 C++ is the language that says: the cell model is a type system. Type systems should be checked at compile time. Compilers should be the runtime. The polyformalism insight: *the cell model is a type system; C++ is the language that lets you compile it*.
+
+For Quilt code that runs today, see [quilt](https://github.com/SuperInstance/quilt).
 
 ## ✦ License
 
